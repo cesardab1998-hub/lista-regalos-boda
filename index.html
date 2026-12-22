@@ -60,7 +60,6 @@
         }
     </script>
     <style>
-        /* Animaciones suaves para modales, tarjetas y notificaciones */
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
@@ -68,7 +67,6 @@
         .animate-fade-in {
             animation: fadeIn 0.25s ease-out forwards;
         }
-        /* Ocultar barra de desplazamiento horizontal en los filtros móviles */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -100,7 +98,7 @@
                     <i data-lucide="lock" id="adminToggleIcon" class="w-4 h-4"></i>
                     <span id="adminToggleText" class="hidden sm:inline">Admin</span>
                 </button>
-                <button id="openAddModalBtn"
+                <button id="openAddModalBtn" type="button"
                     class="hidden items-center gap-2 bg-white hover:bg-linen-50 active:scale-95 text-olive-800 text-sm font-semibold px-4 sm:px-5 py-2.5 rounded-full shadow-sm transition-all shrink-0">
                     <i data-lucide="plus" class="w-4 h-4"></i>
                     <span class="hidden sm:inline">Agregar regalo</span>
@@ -179,7 +177,6 @@
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
-                    <!-- Banco -->
                     <div class="flex items-center justify-between gap-3 bg-linen-50 border border-linen-200 rounded-xl px-3.5 py-3">
                         <div class="min-w-0">
                             <span class="text-[11px] uppercase tracking-wide text-sand-600 block">Banco</span>
@@ -193,7 +190,6 @@
                         </button>
                     </div>
 
-                    <!-- Titular -->
                     <div class="flex items-center justify-between gap-3 bg-linen-50 border border-linen-200 rounded-xl px-3.5 py-3">
                         <div class="min-w-0">
                             <span class="text-[11px] uppercase tracking-wide text-sand-600 block">Titular</span>
@@ -207,7 +203,6 @@
                         </button>
                     </div>
 
-                    <!-- C.I. -->
                     <div class="flex items-center justify-between gap-3 bg-linen-50 border border-linen-200 rounded-xl px-3.5 py-3">
                         <div class="min-w-0">
                             <span class="text-[11px] uppercase tracking-wide text-sand-600 block">C.I.</span>
@@ -221,7 +216,6 @@
                         </button>
                     </div>
 
-                    <!-- N° de Cuenta -->
                     <div class="flex items-center justify-between gap-3 bg-linen-50 border border-linen-200 rounded-xl px-3.5 py-3">
                         <div class="min-w-0">
                             <span class="text-[11px] uppercase tracking-wide text-sand-600 block">N° de Cuenta</span>
@@ -235,7 +229,6 @@
                         </button>
                     </div>
 
-                    <!-- Alias (Cédula N°) -->
                     <div class="sm:col-span-2 flex items-center justify-between gap-3 bg-gold-50/70 border border-gold-200 rounded-xl px-3.5 py-3">
                         <div class="min-w-0">
                             <span class="text-[11px] uppercase tracking-wide text-gold-700 block">Alias (Cédula N°)</span>
@@ -255,16 +248,16 @@
         <!-- Barra de filtros y búsqueda -->
         <section class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-6">
             <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 md:pb-0">
-                <button data-filter="all" class="filter-btn px-4 py-2.5 rounded-full text-sm font-medium bg-stone-900 text-white transition-all whitespace-nowrap shrink-0">
+                <button type="button" data-filter="all" class="filter-btn px-4 py-2.5 rounded-full text-sm font-medium bg-stone-900 text-white transition-all whitespace-nowrap shrink-0">
                     Todos
                 </button>
-                <button data-filter="available" class="filter-btn px-4 py-2.5 rounded-full text-sm font-medium bg-white border border-linen-200 text-stone-600 hover:bg-linen-100 transition-all whitespace-nowrap shrink-0">
+                <button type="button" data-filter="available" class="filter-btn px-4 py-2.5 rounded-full text-sm font-medium bg-white border border-linen-200 text-stone-600 hover:bg-linen-100 transition-all whitespace-nowrap shrink-0">
                     Disponibles
                 </button>
-                <button data-filter="shared" class="filter-btn px-4 py-2.5 rounded-full text-sm font-medium bg-white border border-linen-200 text-stone-600 hover:bg-linen-100 transition-all whitespace-nowrap shrink-0">
+                <button type="button" data-filter="shared" class="filter-btn px-4 py-2.5 rounded-full text-sm font-medium bg-white border border-linen-200 text-stone-600 hover:bg-linen-100 transition-all whitespace-nowrap shrink-0">
                     Aporte compartido
                 </button>
-                <button data-filter="reserved" class="filter-btn px-4 py-2.5 rounded-full text-sm font-medium bg-white border border-linen-200 text-stone-600 hover:bg-linen-100 transition-all whitespace-nowrap shrink-0">
+                <button type="button" data-filter="reserved" class="filter-btn px-4 py-2.5 rounded-full text-sm font-medium bg-white border border-linen-200 text-stone-600 hover:bg-linen-100 transition-all whitespace-nowrap shrink-0">
                     Reservados
                 </button>
             </div>
@@ -277,9 +270,7 @@
         </section>
 
         <!-- Cuadrícula de regalos -->
-        <section id="giftsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            <!-- Las tarjetas se renderizan dinámicamente con JavaScript -->
-        </section>
+        <section id="giftsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></section>
 
         <!-- Estado vacío -->
         <section id="emptyState" class="hidden text-center py-16 px-4 bg-white rounded-3xl border border-dashed border-linen-300">
@@ -288,7 +279,7 @@
             </div>
             <h3 class="font-serif text-lg font-semibold text-stone-800 mb-1">No hay regalos para mostrar</h3>
             <p class="text-sm text-stone-500 mb-5">Probá cambiando el filtro o volvé más tarde.</p>
-            <button id="emptyAddBtn" class="hidden items-center gap-2 bg-gold-600 hover:bg-gold-700 text-white text-sm font-medium px-5 py-2.5 rounded-full transition-all">
+            <button id="emptyAddBtn" type="button" class="hidden items-center gap-2 bg-gold-600 hover:bg-gold-700 text-white text-sm font-medium px-5 py-2.5 rounded-full transition-all">
                 <i data-lucide="plus" class="w-4 h-4"></i>
                 Agregar primer regalo
             </button>
@@ -305,23 +296,19 @@
     <!-- Modal para Agregar / Editar Regalo -->
     <div id="giftModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-stone-900/50 backdrop-blur-xs p-0 sm:p-4">
         <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl shadow-2xl max-h-[92vh] overflow-y-auto animate-fade-in">
-            <!-- Cabecera del modal -->
             <div class="sticky top-0 bg-white border-b border-linen-100 px-5 py-4 flex items-center justify-between z-10">
                 <h3 id="modalTitle" class="font-serif text-xl font-semibold text-stone-900">Agregar regalo</h3>
-                <button id="closeModalBtn" class="p-2 rounded-full text-stone-400 hover:text-stone-700 hover:bg-linen-100 transition-colors" aria-label="Cerrar">
+                <button id="closeModalBtn" type="button" class="p-2 rounded-full text-stone-400 hover:text-stone-700 hover:bg-linen-100 transition-colors" aria-label="Cerrar">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
 
-            <!-- Formulario -->
             <form id="giftForm" class="p-5 space-y-4">
                 <input type="hidden" id="giftId">
 
-                <!-- Vista previa y carga manual de foto -->
                 <div>
                     <label class="block text-sm font-medium text-stone-700 mb-1.5">Foto del regalo</label>
                     <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
-                        <!-- Miniatura -->
                         <div class="w-full sm:w-28 h-40 sm:h-28 rounded-xl bg-linen-100 border border-linen-200 overflow-hidden shrink-0 flex items-center justify-center relative">
                             <img id="photoPreview" src="" alt="Vista previa" class="w-full h-full object-cover hidden">
                             <div id="photoPlaceholder" class="text-center p-2 text-sand-500">
@@ -334,7 +321,6 @@
                             </button>
                         </div>
 
-                        <!-- Opciones para cargar foto -->
                         <div class="flex-1 space-y-2.5">
                             <label class="flex items-center justify-center gap-2 w-full px-4 py-2.5 bg-gold-50 hover:bg-gold-100 text-gold-700 border border-gold-200 rounded-xl text-sm font-medium cursor-pointer transition-colors">
                                 <i data-lucide="upload" class="w-4 h-4"></i>
@@ -352,14 +338,12 @@
                     </div>
                 </div>
 
-                <!-- Nombre del producto -->
                 <div>
                     <label for="giftName" class="block text-sm font-medium text-stone-700 mb-1">Nombre del producto *</label>
                     <input id="giftName" type="text" required placeholder="Ej: Licuadora Philips Serie 5000"
                         class="w-full px-3.5 py-2.5 bg-linen-50 border border-linen-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-gold-500/30 focus:border-gold-500">
                 </div>
 
-                <!-- Precio al contado y moneda -->
                 <div class="grid grid-cols-3 gap-3">
                     <div class="col-span-1">
                         <label for="giftCurrency" class="block text-sm font-medium text-stone-700 mb-1">Moneda</label>
@@ -376,7 +360,6 @@
                     </div>
                 </div>
 
-                <!-- Enlace del producto -->
                 <div>
                     <label for="giftLink" class="block text-sm font-medium text-stone-700 mb-1">Link del producto <span class="text-sand-500 font-normal">(opcional)</span></label>
                     <div class="relative">
@@ -386,7 +369,6 @@
                     </div>
                 </div>
 
-                <!-- Modalidad de compra -->
                 <div class="bg-linen-50 border border-linen-200 rounded-xl p-3.5 space-y-3">
                     <div>
                         <label for="giftPurchaseMode" class="block text-sm font-medium text-stone-700 mb-1">Tipo de compra</label>
@@ -410,14 +392,12 @@
                     </div>
                 </div>
 
-                <!-- Nota opcional -->
                 <div>
                     <label for="giftNote" class="block text-sm font-medium text-stone-700 mb-1">Detalle o tienda sugerida <span class="text-sand-500 font-normal">(opcional)</span></label>
                     <input id="giftNote" type="text" placeholder="Ej: Color negro mate, disponible en..."
                         class="w-full px-3.5 py-2.5 bg-linen-50 border border-linen-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-gold-500/30 focus:border-gold-500">
                 </div>
 
-                <!-- Botones de acción -->
                 <div class="flex items-center justify-end gap-3 pt-2">
                     <button type="button" id="cancelFormBtn"
                         class="px-5 py-2.5 rounded-full text-sm font-medium text-stone-600 hover:bg-linen-100 transition-colors">
@@ -432,7 +412,7 @@
         </div>
     </div>
 
-    <!-- Modal de confirmación para eliminar (sin usar confirm()) -->
+    <!-- Modal de confirmación para eliminar -->
     <div id="deleteModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/50 backdrop-blur-xs p-4">
         <div class="bg-white w-full max-w-sm rounded-2xl p-6 shadow-2xl animate-fade-in text-center">
             <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center">
@@ -441,10 +421,10 @@
             <h3 class="font-serif text-lg font-semibold text-stone-900 mb-1">¿Eliminar este regalo?</h3>
             <p class="text-sm text-stone-500 mb-5">Esta acción quitará <span id="deleteGiftName" class="font-medium text-stone-700"></span> de la lista.</p>
             <div class="flex items-center justify-center gap-3">
-                <button id="cancelDeleteBtn" class="px-5 py-2.5 rounded-full text-sm font-medium text-stone-600 bg-linen-100 hover:bg-linen-200 transition-colors">
+                <button id="cancelDeleteBtn" type="button" class="px-5 py-2.5 rounded-full text-sm font-medium text-stone-600 bg-linen-100 hover:bg-linen-200 transition-colors">
                     Cancelar
                 </button>
-                <button id="confirmDeleteBtn" class="px-5 py-2.5 rounded-full text-sm font-medium text-white bg-rose-600 hover:bg-rose-700 transition-colors">
+                <button id="confirmDeleteBtn" type="button" class="px-5 py-2.5 rounded-full text-sm font-medium text-white bg-rose-600 hover:bg-rose-700 transition-colors">
                     Eliminar
                 </button>
             </div>
@@ -456,7 +436,7 @@
         <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl shadow-2xl animate-fade-in overflow-hidden">
             <div class="border-b border-linen-100 px-5 py-4 flex items-center justify-between">
                 <h3 class="font-serif text-lg font-semibold text-stone-900">Hacer un aporte</h3>
-                <button id="closeContributeBtn" class="p-2 rounded-full text-stone-400 hover:text-stone-700 hover:bg-linen-100 transition-colors" aria-label="Cerrar">
+                <button id="closeContributeBtn" type="button" class="p-2 rounded-full text-stone-400 hover:text-stone-700 hover:bg-linen-100 transition-colors" aria-label="Cerrar">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
@@ -497,7 +477,7 @@
         <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl shadow-2xl animate-fade-in overflow-hidden">
             <div class="border-b border-linen-100 px-5 py-4 flex items-center justify-between">
                 <h3 class="font-serif text-lg font-semibold text-stone-900">Reservar regalo</h3>
-                <button id="closeReserveBtn" class="p-2 rounded-full text-stone-400 hover:text-stone-700 hover:bg-linen-100 transition-colors" aria-label="Cerrar">
+                <button id="closeReserveBtn" type="button" class="p-2 rounded-full text-stone-400 hover:text-stone-700 hover:bg-linen-100 transition-colors" aria-label="Cerrar">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
@@ -552,32 +532,40 @@
     <!-- Contenedor de notificaciones Toast -->
     <div id="toastContainer" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-        // Configuración del Modo Administrador y seguridad
+    <script>
+        // ============================================================
+        // CONFIGURACIÓN GENERAL
+        // ============================================================
         const ADMIN_PIN = '0524';
-        let isAdmin = false;
-        let currentGuestName = '';
-        let currentUser = null;
-        let currentUserId = (typeof crypto !== 'undefined' && crypto.randomUUID) ? crypto.randomUUID() : 'guest-' + Date.now();
-        let db = null;
-        let useCloud = false;
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
-
-        // Imagen de respaldo en verde oliva claro y blanco
+        const STORAGE_KEY = 'boda_cesar_laura_gifts_v1';
+        const UID_KEY = 'boda_cesar_laura_uid_v1';
+        const GUEST_NAME_KEY = 'boda_cesar_laura_guest_v1';
         const FALLBACK_IMAGE = 'https://placehold.co/600x450/e8ece2/5e694f?text=C%C3%A9sar+%26+Laura';
 
-        // Lista inicial de ejemplo (se usa si la base de datos está vacía o sin conexión)
+        let isAdmin = false;
+        let currentFilter = 'all';
+        let currentSearch = '';
+        let giftToDeleteId = null;
+        let uploadedPhotoDataUrl = '';
+
+        // Identificador local del navegador (para recordar quién reservó sin necesidad de crear cuenta)
+        let currentUserId = localStorage.getItem(UID_KEY);
+        if (!currentUserId) {
+            currentUserId = (typeof crypto !== 'undefined' && crypto.randomUUID)
+                ? crypto.randomUUID()
+                : 'guest-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+            localStorage.setItem(UID_KEY, currentUserId);
+        }
+        let currentGuestName = localStorage.getItem(GUEST_NAME_KEY) || '';
+
+        // Lista inicial de ejemplo
         const DEFAULT_GIFTS = [
             {
                 id: '1',
                 name: 'Cafetera Espresso Automática',
                 currency: 'PYG',
                 price: 1250000,
-                image: 'https://placehold.co/600x450/f3efe8/68543a?text=Cafetera+Espresso',
+                image: 'https://placehold.co/600x450/f3efe8/5e694f?text=Cafetera+Espresso',
                 link: 'https://ejemplo.com/cafetera',
                 note: 'Color acero inoxidable o negro mate',
                 reserved: false,
@@ -593,7 +581,7 @@
                 name: 'Smart TV 55" 4K UHD',
                 currency: 'PYG',
                 price: 2000000,
-                image: 'https://placehold.co/600x450/efe7da/68543a?text=Smart+TV+55%22',
+                image: 'https://placehold.co/600x450/e8ece2/5e694f?text=Smart+TV+55%22',
                 link: 'https://ejemplo.com/smart-tv',
                 note: 'Ideal para regalar entre varios',
                 reserved: false,
@@ -611,7 +599,7 @@
                 name: 'Freidora de Aire 5.5L Digital',
                 currency: 'PYG',
                 price: 690000,
-                image: 'https://placehold.co/600x450/e8e0d3/68543a?text=Freidora+de+Aire',
+                image: 'https://placehold.co/600x450/e8e0d3/5e694f?text=Freidora+de+Aire',
                 link: 'https://ejemplo.com/freidora',
                 note: 'Cesta antiadherente',
                 reserved: true,
@@ -624,11 +612,108 @@
             }
         ];
 
-        let gifts = [...DEFAULT_GIFTS];
+        function loadGifts() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) return parsed;
+                }
+            } catch (e) {
+                console.warn('No se pudo leer localStorage:', e);
+            }
+            return [...DEFAULT_GIFTS];
+        }
 
-        /**
-         * Muestra una notificación temporal (toast) sin usar alert().
-         */
+        function saveGifts() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(gifts));
+            } catch (e) {
+                console.warn('No se pudo guardar en localStorage:', e);
+            }
+        }
+
+        let gifts = loadGifts();
+
+        // ============================================================
+        // REFERENCIAS DEL DOM
+        // ============================================================
+        const giftsGrid = document.getElementById('giftsGrid');
+        const emptyState = document.getElementById('emptyState');
+        const statTotal = document.getElementById('statTotal');
+        const statAvailable = document.getElementById('statAvailable');
+        const statReserved = document.getElementById('statReserved');
+        const searchInput = document.getElementById('searchInput');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+
+        const adminToggleBtn = document.getElementById('adminToggleBtn');
+        const adminToggleIcon = document.getElementById('adminToggleIcon');
+        const adminToggleText = document.getElementById('adminToggleText');
+        const openAddModalBtn = document.getElementById('openAddModalBtn');
+        const emptyAddBtn = document.getElementById('emptyAddBtn');
+
+        const giftModal = document.getElementById('giftModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const giftForm = document.getElementById('giftForm');
+        const giftIdInput = document.getElementById('giftId');
+        const giftNameInput = document.getElementById('giftName');
+        const giftCurrencyInput = document.getElementById('giftCurrency');
+        const giftPriceInput = document.getElementById('giftPrice');
+        const giftLinkInput = document.getElementById('giftLink');
+        const giftNoteInput = document.getElementById('giftNote');
+        const giftPurchaseModeInput = document.getElementById('giftPurchaseMode');
+        const sharedOptions = document.getElementById('sharedOptions');
+        const giftContributedInput = document.getElementById('giftContributed');
+        const giftMaxContributorsInput = document.getElementById('giftMaxContributors');
+        const photoFileInput = document.getElementById('photoFileInput');
+        const photoUrlInput = document.getElementById('photoUrlInput');
+        const photoPreview = document.getElementById('photoPreview');
+        const photoPlaceholder = document.getElementById('photoPlaceholder');
+        const removePhotoBtn = document.getElementById('removePhotoBtn');
+
+        const deleteModal = document.getElementById('deleteModal');
+        const deleteGiftName = document.getElementById('deleteGiftName');
+
+        const contributeModal = document.getElementById('contributeModal');
+        const contributeForm = document.getElementById('contributeForm');
+        const contributeGiftIdInput = document.getElementById('contributeGiftId');
+        const contributeGiftName = document.getElementById('contributeGiftName');
+        const contributeSummary = document.getElementById('contributeSummary');
+        const contributorNameInput = document.getElementById('contributorName');
+        const contributeAmountInput = document.getElementById('contributeAmount');
+        const contributeHint = document.getElementById('contributeHint');
+
+        const reserveModal = document.getElementById('reserveModal');
+        const reserveForm = document.getElementById('reserveForm');
+        const reserveGiftIdInput = document.getElementById('reserveGiftId');
+        const reserveGiftName = document.getElementById('reserveGiftName');
+        const reserveGuestNameInput = document.getElementById('reserveGuestName');
+
+        const adminPinModal = document.getElementById('adminPinModal');
+        const adminPinForm = document.getElementById('adminPinForm');
+        const adminPinInput = document.getElementById('adminPinInput');
+
+        // ============================================================
+        // FUNCIONES UTILITARIAS
+        // ============================================================
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[m]));
+        }
+
+        function escapeAttr(str) {
+            return String(str || '').replace(/"/g, '&quot;');
+        }
+
+        function formatPrice(amount, currency = 'PYG') {
+            const num = Number(amount) || 0;
+            if (currency === 'USD') {
+                return 'USD ' + num.toLocaleString('es-PY', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+            }
+            return 'Gs. ' + Math.round(num).toLocaleString('es-PY');
+        }
+
         function showToast(message, type = 'success') {
             const container = document.getElementById('toastContainer');
             const toast = document.createElement('div');
@@ -643,9 +728,46 @@
             }, 2600);
         }
 
-        /**
-         * Actualiza los contadores del banner superior.
-         */
+        function copyToClipboard(text, successMsg) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text)
+                    .then(() => showToast(successMsg))
+                    .catch(() => fallbackCopy(text, successMsg));
+            } else {
+                fallbackCopy(text, successMsg);
+            }
+        }
+
+        function fallbackCopy(text, successMsg) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch (e) {
+                showToast('No se pudo copiar', 'error');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function updatePhotoPreview(src) {
+            if (src) {
+                photoPreview.src = src;
+                photoPreview.classList.remove('hidden');
+                photoPlaceholder.classList.add('hidden');
+                removePhotoBtn.classList.remove('hidden');
+            } else {
+                photoPreview.src = '';
+                photoPreview.classList.add('hidden');
+                photoPlaceholder.classList.remove('hidden');
+                removePhotoBtn.classList.add('hidden');
+            }
+        }
+
         function updateStats() {
             const total = gifts.length;
             const reserved = gifts.filter(g => g.reserved).length;
@@ -655,9 +777,32 @@
             statReserved.textContent = reserved;
         }
 
-        /**
-         * Renderiza la cuadrícula de regalos aplicando filtros y búsqueda en tiempo real.
-         */
+        function updateAdminUI() {
+            if (isAdmin) {
+                openAddModalBtn.classList.remove('hidden');
+                openAddModalBtn.classList.add('inline-flex');
+                emptyAddBtn.classList.remove('hidden');
+                emptyAddBtn.classList.add('inline-flex');
+                adminToggleIcon.setAttribute('data-lucide', 'unlock');
+                adminToggleText.textContent = 'Salir Admin';
+                adminToggleBtn.classList.remove('bg-olive-600/80');
+                adminToggleBtn.classList.add('bg-stone-900');
+            } else {
+                openAddModalBtn.classList.add('hidden');
+                openAddModalBtn.classList.remove('inline-flex');
+                emptyAddBtn.classList.add('hidden');
+                emptyAddBtn.classList.remove('inline-flex');
+                adminToggleIcon.setAttribute('data-lucide', 'lock');
+                adminToggleText.textContent = 'Admin';
+                adminToggleBtn.classList.add('bg-olive-600/80');
+                adminToggleBtn.classList.remove('bg-stone-900');
+            }
+            renderGifts();
+        }
+
+        // ============================================================
+        // RENDERIZADO DE TARJETAS
+        // ============================================================
         function renderGifts() {
             updateStats();
 
@@ -692,134 +837,38 @@
                 const remaining = Math.max(0, (Number(gift.price) || 0) - contributed);
                 const percent = gift.price > 0 ? Math.min(100, Math.round((contributed / gift.price) * 100)) : 0;
                 const countContributors = Array.isArray(gift.contributions) ? gift.contributions.length : 0;
-                const limitReached = gift.maxContributors && countContributors >= gift.maxContributors && remaining > 0;
-        // Modal de eliminación
-        const deleteModal = document.getElementById('deleteModal');
-        const deleteGiftName = document.getElementById('deleteGiftName');
+                const limitReached = Boolean(gift.maxContributors && countContributors >= gift.maxContributors && remaining > 0);
 
-        // Modales de reserva por invitado y PIN de administrador
-        const reserveModal = document.getElementById('reserveModal');
-        const reserveForm = document.getElementById('reserveForm');
-        const reserveGiftIdInput = document.getElementById('reserveGiftId');
-        const reserveGiftName = document.getElementById('reserveGiftName');
-        const reserveGuestNameInput = document.getElementById('reserveGuestName');
+                const statusBadge = gift.reserved
+                    ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium bg-stone-900/85 text-white backdrop-blur-xs">
+                            <i data-lucide="check" class="w-3 h-3"></i> Reservado
+                       </span>`
+                    : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium bg-white/95 text-olive-700 shadow-xs">
+                            <span class="w-1.5 h-1.5 rounded-full bg-olive-600"></span> Disponible
+                       </span>`;
 
-        const adminPinModal = document.getElementById('adminPinModal');
-        const adminPinForm = document.getElementById('adminPinForm');
-        const adminPinInput = document.getElementById('adminPinInput');
-        const adminToggleBtn = document.getElementById('adminToggleBtn');
-        const adminToggleIcon = document.getElementById('adminToggleIcon');
-        const adminToggleText = document.getElementById('adminToggleText');
-        const openAddModalBtn = document.getElementById('openAddModalBtn');
-        const emptyAddBtn = document.getElementById('emptyAddBtn');
+                const modeBadge = gift.allowPartial
+                    ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium bg-olive-100/95 text-olive-800 border border-olive-200 backdrop-blur-xs">
+                            <i data-lucide="users" class="w-3 h-3"></i> Compartido
+                       </span>`
+                    : '';
 
-        /**
-         * Actualiza la interfaz según si el usuario está en Modo Administrador o Invitado.
-         */
-        function updateAdminUI() {
-            if (isAdmin) {
-                openAddModalBtn.classList.remove('hidden');
-                openAddModalBtn.classList.add('inline-flex');
-                emptyAddBtn.classList.remove('hidden');
-                emptyAddBtn.classList.add('inline-flex');
-                adminToggleIcon.setAttribute('data-lucide', 'unlock');
-                adminToggleText.textContent = 'Salir Admin';
-                adminToggleBtn.classList.remove('bg-olive-600/80');
-                adminToggleBtn.classList.add('bg-stone-900');
-            } else {
-                openAddModalBtn.classList.add('hidden');
-                openAddModalBtn.classList.remove('inline-flex');
-                emptyAddBtn.classList.add('hidden');
-                emptyAddBtn.classList.remove('inline-flex');
-                adminToggleIcon.setAttribute('data-lucide', 'lock');
-                adminToggleText.textContent = 'Admin';
-                adminToggleBtn.classList.add('bg-olive-600/80');
-                adminToggleBtn.classList.remove('bg-stone-900');
-            }
-            renderGifts();
-        }
+                const progressBlock = gift.allowPartial
+                    ? `<div class="mb-3 bg-olive-50/70 border border-olive-200/80 rounded-xl p-2.5 space-y-1.5">
+                            <div class="flex items-center justify-between text-[11px]">
+                                <span class="font-medium text-olive-800">Recaudado: ${formatPrice(contributed, gift.currency)}</span>
+                                <span class="font-semibold text-olive-700">${percent}%</span>
+                            </div>
+                            <div class="w-full h-2 bg-olive-200/70 rounded-full overflow-hidden">
+                                <div class="h-full bg-olive-600 rounded-full transition-all duration-300" style="width: ${percent}%"></div>
+                            </div>
+                            <div class="flex items-center justify-between text-[10px] text-stone-600">
+                                <span>${remaining > 0 ? 'Falta: ' + formatPrice(remaining, gift.currency) : '¡Objetivo completado!'}</span>
+                                <span>${countContributors}${gift.maxContributors ? '/' + gift.maxContributors : ''} aporte(s)</span>
+                            </div>
+                       </div>`
+                    : '';
 
-        /**
-         * Guarda o actualiza un regalo en la base de datos en línea (si está activa).
-         */
-        async function saveGiftToCloud(gift) {
-            if (!useCloud || !db || !currentUser) return;
-            try {
-                const giftRef = doc(db, 'artifacts', appId, 'public', 'data', 'gifts', String(gift.id));
-                await setDoc(giftRef, gift);
-            } catch (err) {
-                console.error('Error guardando regalo:', err);
-                showToast('No se pudo sincronizar el cambio', 'error');
-            }
-        }
-
-        /**
-         * Elimina un regalo de la base de datos en línea (si está activa).
-         */
-        async function deleteGiftFromCloud(id) {
-            if (!useCloud || !db || !currentUser) return;
-            try {
-                const giftRef = doc(db, 'artifacts', appId, 'public', 'data', 'gifts', String(id));
-                await deleteDoc(giftRef);
-            } catch (err) {
-                console.error('Error eliminando regalo:', err);
-                showToast('No se pudo eliminar en línea', 'error');
-            }
-        }
-
-        /**
-         * Inicializa autenticación y sincronización en tiempo real si el entorno lo provee.
-         */
-        async function initCloudSync() {
-            if (typeof __firebase_config === 'undefined') {
-                renderGifts();
-                return;
-            }
-            try {
-                const firebaseConfig = JSON.parse(__firebase_config);
-                const app = initializeApp(firebaseConfig);
-                db = getFirestore(app);
-                const auth = getAuth(app);
-
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
-                }
-
-                currentUser = auth.currentUser;
-                if (!currentUser) return;
-                currentUserId = currentUser.uid;
-                useCloud = true;
-
-                const giftsCol = collection(db, 'artifacts', appId, 'public', 'data', 'gifts');
-
-                // Cargar ejemplos iniciales solo si la colección está vacía
-                const initialSnap = await getDocs(giftsCol);
-                if (initialSnap.empty) {
-                    for (const g of DEFAULT_GIFTS) {
-                        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'gifts', g.id), g);
-                    }
-                }
-
-                // Escuchar cambios en tiempo real sin consultas compuestas
-                onSnapshot(giftsCol, (snapshot) => {
-                    const list = [];
-                    snapshot.forEach(docSnap => {
-                        list.push({ id: docSnap.id, ...docSnap.data() });
-                    });
-                    list.sort((a, b) => Number(b.id) - Number(a.id));
-                    gifts = list;
-                    renderGifts();
-                }, (error) => {
-                    console.error('Error en sincronización:', error);
-                    showToast('Error al sincronizar la lista en vivo', 'error');
-                });
-            } catch (err) {
-                console.error('Error inicializando la nube:', err);
-                renderGifts();
-            }
-        }
                 const linkButton = gift.link
                     ? `<a href="${escapeAttr(gift.link)}" target="_blank" rel="noopener noreferrer"
                         class="inline-flex items-center justify-center gap-1.5 text-xs font-medium text-gold-700 bg-gold-50 hover:bg-gold-100 border border-gold-200 px-3 py-2.5 rounded-xl transition-colors shrink-0">
@@ -832,7 +881,7 @@
                 let primaryActionBtn = '';
 
                 if (gift.allowPartial && !gift.reserved) {
-                    primaryActionBtn = `<button onclick="openContributeModal('${gift.id}')" ${limitReached ? 'disabled' : ''}
+                    primaryActionBtn = `<button type="button" onclick="openContributeModal('${escapeAttr(gift.id)}')" ${limitReached ? 'disabled' : ''}
                         class="flex-1 inline-flex items-center justify-center gap-1.5 text-xs font-medium px-3 py-2.5 rounded-xl transition-all active:scale-95 ${limitReached
                             ? 'bg-linen-200 text-stone-500 cursor-not-allowed'
                             : 'bg-gold-600 hover:bg-gold-700 text-white shadow-xs'}">
@@ -841,26 +890,26 @@
                        </button>`;
                 } else if (gift.reserved && !gift.allowPartial) {
                     if (canRelease) {
-                        primaryActionBtn = `<button onclick="releaseReserve('${gift.id}')"
+                        primaryActionBtn = `<button type="button" onclick="releaseReserve('${escapeAttr(gift.id)}')"
                             class="flex-1 inline-flex items-center justify-center gap-1.5 text-xs font-medium px-3 py-2.5 rounded-xl transition-all active:scale-95 bg-linen-100 hover:bg-linen-200 text-stone-700">
                             <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
                             Liberar${isAdmin && gift.reservedByUid !== currentUserId ? ' (Admin)' : ''}
                            </button>`;
                     } else {
-                        primaryActionBtn = `<button disabled
+                        primaryActionBtn = `<button type="button" disabled
                             class="flex-1 inline-flex items-center justify-center gap-1.5 text-xs font-medium px-3 py-2.5 rounded-xl bg-linen-100 text-stone-500 cursor-not-allowed">
                             <i data-lucide="lock" class="w-3.5 h-3.5"></i>
                             Reservado
                            </button>`;
                     }
                 } else if (!gift.reserved) {
-                    primaryActionBtn = `<button onclick="openReserveModal('${gift.id}')"
+                    primaryActionBtn = `<button type="button" onclick="openReserveModal('${escapeAttr(gift.id)}')"
                         class="flex-1 inline-flex items-center justify-center gap-1.5 text-xs font-medium px-3 py-2.5 rounded-xl transition-all active:scale-95 bg-stone-900 hover:bg-stone-800 text-white shadow-xs">
                         <i data-lucide="gift" class="w-3.5 h-3.5"></i>
                         Reservar / Comprado
                        </button>`;
                 } else {
-                    primaryActionBtn = `<button disabled
+                    primaryActionBtn = `<button type="button" disabled
                         class="flex-1 inline-flex items-center justify-center gap-1.5 text-xs font-medium px-3 py-2.5 rounded-xl bg-linen-100 text-stone-500 cursor-not-allowed">
                         <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
                         Completado
@@ -883,11 +932,11 @@
 
                 const adminCardActions = isAdmin
                     ? `<div class="absolute top-3 right-3 flex items-center gap-1.5">
-                            <button onclick="openEditModal('${gift.id}')" title="Editar regalo"
+                            <button type="button" onclick="openEditModal('${escapeAttr(gift.id)}')" title="Editar regalo"
                                 class="w-9 h-9 rounded-full bg-white/95 hover:bg-white text-stone-600 hover:text-stone-900 shadow-sm flex items-center justify-center transition-colors">
                                 <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
                             </button>
-                            <button onclick="openDeleteModal('${gift.id}')" title="Eliminar regalo"
+                            <button type="button" onclick="openDeleteModal('${escapeAttr(gift.id)}')" title="Eliminar regalo"
                                 class="w-9 h-9 rounded-full bg-white/95 hover:bg-rose-50 text-stone-600 hover:text-rose-600 shadow-sm flex items-center justify-center transition-colors">
                                 <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                             </button>
@@ -896,7 +945,6 @@
 
                 return `
                 <article class="bg-white rounded-2xl border border-linen-200 overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col animate-fade-in ${gift.reserved ? 'opacity-90' : ''}">
-                    <!-- Imagen del regalo -->
                     <div class="relative aspect-[4/3] bg-linen-100 overflow-hidden">
                         <img src="${escapeAttr(safeImg)}" alt="${escapeAttr(gift.name)}"
                             onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';"
@@ -908,7 +956,6 @@
                         ${adminCardActions}
                     </div>
 
-                    <!-- Información del regalo -->
                     <div class="p-4 flex flex-col flex-1">
                         <h3 class="font-serif text-lg font-semibold text-stone-900 leading-snug mb-1">${escapeHtml(gift.name)}</h3>
                         <p class="text-base font-semibold text-gold-700 mb-1">
@@ -919,7 +966,6 @@
                         ${reservedInfoLine}
                         ${progressBlock}
 
-                        <!-- Botones inferiores -->
                         <div class="mt-auto pt-3 border-t border-linen-100 flex items-center justify-between gap-2">
                             ${primaryActionBtn}
                             ${linkButton}
@@ -932,9 +978,105 @@
             lucide.createIcons();
         }
 
-        /**
-         * Abre el modal para que el invitado ingrese su nombre y reserve un regalo.
-         */
+        // ============================================================
+        // MODALES Y ACCIONES
+        // ============================================================
+        function openAddModal() {
+            if (!isAdmin) return;
+            modalTitle.textContent = 'Agregar regalo';
+            giftForm.reset();
+            giftIdInput.value = '';
+            giftCurrencyInput.value = 'PYG';
+            giftPurchaseModeInput.value = 'single';
+            sharedOptions.classList.add('hidden');
+            uploadedPhotoDataUrl = '';
+            updatePhotoPreview('');
+            giftModal.classList.remove('hidden');
+            giftModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        window.openEditModal = function(id) {
+            if (!isAdmin) return;
+            const gift = gifts.find(g => g.id === id);
+            if (!gift) return;
+            modalTitle.textContent = 'Editar regalo';
+            giftIdInput.value = gift.id;
+            giftNameInput.value = gift.name;
+            giftCurrencyInput.value = gift.currency || 'PYG';
+            giftPriceInput.value = gift.price;
+            giftLinkInput.value = gift.link || '';
+            giftNoteInput.value = gift.note || '';
+            giftPurchaseModeInput.value = gift.allowPartial ? 'shared' : 'single';
+            if (gift.allowPartial) {
+                sharedOptions.classList.remove('hidden');
+                giftContributedInput.value = gift.contributed || 0;
+                giftMaxContributorsInput.value = gift.maxContributors || '';
+            } else {
+                sharedOptions.classList.add('hidden');
+                giftContributedInput.value = '';
+                giftMaxContributorsInput.value = '';
+            }
+            if (gift.image && gift.image.startsWith('data:')) {
+                uploadedPhotoDataUrl = gift.image;
+                photoUrlInput.value = '';
+                updatePhotoPreview(uploadedPhotoDataUrl);
+            } else {
+                uploadedPhotoDataUrl = '';
+                photoUrlInput.value = gift.image && gift.image !== FALLBACK_IMAGE ? gift.image : '';
+                updatePhotoPreview(photoUrlInput.value);
+            }
+            giftModal.classList.remove('hidden');
+            giftModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        };
+
+        function closeGiftModal() {
+            giftModal.classList.add('hidden');
+            giftModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        window.openDeleteModal = function(id) {
+            if (!isAdmin) return;
+            const gift = gifts.find(g => g.id === id);
+            if (!gift) return;
+            giftToDeleteId = id;
+            deleteGiftName.textContent = `"${gift.name}"`;
+            deleteModal.classList.remove('hidden');
+            deleteModal.classList.add('flex');
+        };
+
+        function closeDeleteModal() {
+            giftToDeleteId = null;
+            deleteModal.classList.add('hidden');
+            deleteModal.classList.remove('flex');
+        }
+
+        window.openContributeModal = function(id) {
+            const gift = gifts.find(g => g.id === id);
+            if (!gift) return;
+            const contributed = Number(gift.contributed) || 0;
+            const remaining = Math.max(0, (Number(gift.price) || 0) - contributed);
+            contributeGiftIdInput.value = gift.id;
+            contributeGiftName.textContent = gift.name;
+            contributeSummary.textContent = `Recaudado: ${formatPrice(contributed, gift.currency)} · Falta: ${formatPrice(remaining, gift.currency)}`;
+            contributorNameInput.value = currentGuestName;
+            contributeAmountInput.value = '';
+            contributeHint.textContent = gift.maxContributors
+                ? `Sugerencia: ${formatPrice(gift.price / gift.maxContributors, gift.currency)} por persona (${gift.maxContributors} personas)`
+                : '';
+            contributeModal.classList.remove('hidden');
+            contributeModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        };
+
+        function closeContributeModal() {
+            contributeModal.classList.add('hidden');
+            contributeModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
         window.openReserveModal = function(id) {
             const gift = gifts.find(g => g.id === id);
             if (!gift || gift.reserved) return;
@@ -952,10 +1094,7 @@
             document.body.style.overflow = '';
         }
 
-        /**
-         * Libera un regalo reservado (solo permitido para quien lo reservó o el Admin).
-         */
-        window.releaseReserve = async function(id) {
+        window.releaseReserve = function(id) {
             const gift = gifts.find(g => g.id === id);
             if (!gift) return;
             if (!isAdmin && gift.reservedByUid !== currentUserId) {
@@ -965,184 +1104,22 @@
             gift.reserved = false;
             gift.reservedBy = '';
             gift.reservedByUid = '';
-            await saveGiftToCloud(gift);
+            saveGifts();
             renderGifts();
             showToast('Regalo disponible nuevamente');
         };
 
-        function closeGiftModal() {
-            giftModal.classList.add('hidden');
-            giftModal.classList.remove('flex');
-            document.body.style.overflow = '';
-        }
-
-        /**
-         * Marca o desmarca un regalo individual como reservado/comprado.
-         */
-        window.toggleReserve = function(id) {
-            const gift = gifts.find(g => g.id === id);
-            if (!gift) return;
-            gift.reserved = !gift.reserved;
-            renderGifts();
-            showToast(gift.reserved ? 'Regalo marcado como reservado' : 'Regalo disponible nuevamente');
-        };
-
-        /**
-         * Abre el modal de confirmación para eliminar un regalo.
-         */
-        window.openDeleteModal = function(id) {
-            const gift = gifts.find(g => g.id === id);
-            if (!gift) return;
-            giftToDeleteId = id;
-            deleteGiftName.textContent = `"${gift.name}"`;
-            deleteModal.classList.remove('hidden');
-            deleteModal.classList.add('flex');
-        };
-
-        function closeDeleteModal() {
-            giftToDeleteId = null;
-            deleteModal.classList.add('hidden');
-            deleteModal.classList.remove('flex');
-        }
-
-        /**
-         * Abre el modal para registrar un aporte parcial.
-         */
-        window.openContributeModal = function(id) {
-            const gift = gifts.find(g => g.id === id);
-            if (!gift) return;
-            const contributed = Number(gift.contributed) || 0;
-            const remaining = Math.max(0, (Number(gift.price) || 0) - contributed);
-
-            contributeGiftIdInput.value = gift.id;
-            contributeGiftName.textContent = gift.name;
-            contributeSummary.textContent = `Recaudado: ${formatPrice(contributed, gift.currency)} · Falta: ${formatPrice(remaining, gift.currency)}`;
-            contributorNameInput.value = currentGuestName;
-            contributeAmountInput.value = '';
-        // Guardar regalo (nuevo o editado - solo Admin)
-        giftForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            if (!isAdmin) return;
-
-            const name = giftNameInput.value.trim();
-            const currency = giftCurrencyInput.value;
-            const price = parseFloat(giftPriceInput.value);
-            const link = giftLinkInput.value.trim();
-            const note = giftNoteInput.value.trim();
-            const image = uploadedPhotoDataUrl || photoUrlInput.value.trim() || FALLBACK_IMAGE;
-            const allowPartial = giftPurchaseModeInput.value === 'shared';
-            const contributed = allowPartial ? Math.max(0, parseFloat(giftContributedInput.value) || 0) : 0;
-            const maxVal = parseInt(giftMaxContributorsInput.value, 10);
-            const maxContributors = allowPartial && !isNaN(maxVal) && maxVal >= 2 ? maxVal : null;
-
-            if (!name || isNaN(price) || price < 0) {
-                showToast('Completá el nombre y un precio al contado válido', 'error');
-                return;
-            }
-
-            const existingId = giftIdInput.value;
-            let savedGift = null;
-            if (existingId) {
-                const index = gifts.findIndex(g => g.id === existingId);
-                if (index !== -1) {
-                    const updatedReserved = allowPartial && price > 0 && contributed >= price
-                        ? true
-                        : gifts[index].reserved;
-                    savedGift = {
-                        ...gifts[index],
-                        name,
-                        currency,
-                        price,
-                        link,
-                        note,
-                        image,
-                        allowPartial,
-                        contributed,
-                        maxContributors,
-                        reserved: updatedReserved
-                    };
-                    gifts[index] = savedGift;
-                    showToast('Regalo actualizado correctamente');
-                }
+        // ============================================================
+        // EVENTOS
+        // ============================================================
+        giftPurchaseModeInput.addEventListener('change', () => {
+            if (giftPurchaseModeInput.value === 'shared') {
+                sharedOptions.classList.remove('hidden');
             } else {
-                savedGift = {
-                    id: String(Date.now()),
-                    name,
-                    currency,
-                    price,
-                    link,
-                    note,
-                    image,
-                    allowPartial,
-                    contributed,
-                    maxContributors,
-                    contributions: [],
-                    reserved: allowPartial && price > 0 && contributed >= price,
-                    reservedBy: '',
-                    reservedByUid: ''
-                };
-                gifts.unshift(savedGift);
-                showToast('¡Regalo agregado a la lista!');
+                sharedOptions.classList.add('hidden');
             }
-
-            closeGiftModal();
-            if (savedGift) await saveGiftToCloud(savedGift);
-            renderGifts();
         });
 
-        // Confirmar reserva con nombre de invitado
-        reserveForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const id = reserveGiftIdInput.value;
-            const gift = gifts.find(g => g.id === id);
-            if (!gift) return;
-            const guestName = reserveGuestNameInput.value.trim();
-            if (!guestName) {
-                showToast('Ingresá tu nombre para reservar', 'error');
-                return;
-            }
-            currentGuestName = guestName;
-            gift.reserved = true;
-            gift.reservedBy = guestName;
-            gift.reservedByUid = currentUserId;
-            closeReserveModal();
-            await saveGiftToCloud(gift);
-            renderGifts();
-            showToast(`¡Reservado a nombre de ${guestName}!`);
-        });
-
-        // Registrar aporte parcial
-        contributeForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const id = contributeGiftIdInput.value;
-            const gift = gifts.find(g => g.id === id);
-            if (!gift) return;
-
-            const amount = parseFloat(contributeAmountInput.value);
-            if (isNaN(amount) || amount <= 0) {
-                showToast('Ingresá un monto válido para aportar', 'error');
-                return;
-            }
-
-            const name = contributorNameInput.value.trim() || currentGuestName || 'Invitado';
-            if (contributorNameInput.value.trim()) currentGuestName = contributorNameInput.value.trim();
-            gift.contributions = Array.isArray(gift.contributions) ? gift.contributions : [];
-            gift.contributions.push({ name, amount, uid: currentUserId });
-            gift.contributed = (Number(gift.contributed) || 0) + amount;
-
-            if (gift.contributed >= gift.price) {
-                gift.reserved = true;
-                showToast('¡Gracias! Con tu aporte se completó este regalo.');
-            } else {
-                showToast('¡Aporte registrado! Recordá aclararlo en tu transferencia.');
-            }
-
-            closeContributeModal();
-            await saveGiftToCloud(gift);
-            renderGifts();
-        });
-
-        // Control de acceso Administrador (PIN: 0524)
         adminToggleBtn.addEventListener('click', () => {
             if (isAdmin) {
                 isAdmin = false;
@@ -1176,7 +1153,6 @@
             adminPinModal.classList.remove('flex');
         });
 
-        // Subida manual de foto desde celular/PC (FileReader en base64)
         photoFileInput.addEventListener('change', (e) => {
             const file = e.target.files[0];
             if (!file) return;
@@ -1193,7 +1169,6 @@
             reader.readAsDataURL(file);
         });
 
-        // Previsualizar URL de imagen
         photoUrlInput.addEventListener('input', () => {
             const url = photoUrlInput.value.trim();
             if (url) {
@@ -1205,7 +1180,6 @@
             }
         });
 
-        // Quitar foto cargada
         removePhotoBtn.addEventListener('click', () => {
             uploadedPhotoDataUrl = '';
             photoFileInput.value = '';
@@ -1213,9 +1187,9 @@
             updatePhotoPreview('');
         });
 
-        // Guardar regalo (nuevo o editado)
         giftForm.addEventListener('submit', (e) => {
             e.preventDefault();
+            if (!isAdmin) return;
 
             const name = giftNameInput.value.trim();
             const currency = giftCurrencyInput.value;
@@ -1237,62 +1211,68 @@
             if (existingId) {
                 const index = gifts.findIndex(g => g.id === existingId);
                 if (index !== -1) {
-                    const updatedReserved = allowPartial && price > 0 && contributed >= price
-                        ? true
-                        : gifts[index].reserved;
                     gifts[index] = {
                         ...gifts[index],
-                        name,
-                        currency,
-                        price,
-                        link,
-                        note,
-                        image,
-                        allowPartial,
-                        contributed,
-                        maxContributors,
-                        reserved: updatedReserved
+                        name, currency, price, link, note, image,
+                        allowPartial, contributed, maxContributors,
+                        reserved: allowPartial && price > 0 && contributed >= price ? true : gifts[index].reserved
                     };
                     showToast('Regalo actualizado correctamente');
                 }
             } else {
                 gifts.unshift({
                     id: String(Date.now()),
-                    name,
-                    currency,
-                    price,
-                    link,
-                    note,
-                    image,
-                    allowPartial,
-                    contributed,
-                    maxContributors,
+                    name, currency, price, link, note, image,
+                    allowPartial, contributed, maxContributors,
                     contributions: [],
-                    reserved: allowPartial && price > 0 && contributed >= price
+                    reserved: allowPartial && price > 0 && contributed >= price,
+                    reservedBy: '',
+                    reservedByUid: ''
                 });
                 showToast('¡Regalo agregado a la lista!');
             }
 
+            saveGifts();
             closeGiftModal();
             renderGifts();
         });
 
-        // Registrar aporte parcial
+        reserveForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const gift = gifts.find(g => g.id === reserveGiftIdInput.value);
+            if (!gift) return;
+            const guestName = reserveGuestNameInput.value.trim();
+            if (!guestName) {
+                showToast('Ingresá tu nombre para reservar', 'error');
+                return;
+            }
+            currentGuestName = guestName;
+            localStorage.setItem(GUEST_NAME_KEY, guestName);
+            gift.reserved = true;
+            gift.reservedBy = guestName;
+            gift.reservedByUid = currentUserId;
+            saveGifts();
+            closeReserveModal();
+            renderGifts();
+            showToast(`¡Reservado a nombre de ${guestName}!`);
+        });
+
         contributeForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            const id = contributeGiftIdInput.value;
-            const gift = gifts.find(g => g.id === id);
+            const gift = gifts.find(g => g.id === contributeGiftIdInput.value);
             if (!gift) return;
-
             const amount = parseFloat(contributeAmountInput.value);
             if (isNaN(amount) || amount <= 0) {
                 showToast('Ingresá un monto válido para aportar', 'error');
                 return;
             }
-
-            const name = contributorNameInput.value.trim() || 'Invitado';
+            const name = contributorNameInput.value.trim() || currentGuestName || 'Invitado';
+            if (contributorNameInput.value.trim()) {
+                currentGuestName = contributorNameInput.value.trim();
+                localStorage.setItem(GUEST_NAME_KEY, currentGuestName);
+            }
             gift.contributions = Array.isArray(gift.contributions) ? gift.contributions : [];
-            gift.contributions.push({ name, amount });
+            gift.contributions.push({ name, amount, uid: currentUserId });
             gift.contributed = (Number(gift.contributed) || 0) + amount;
 
             if (gift.contributed >= gift.price) {
@@ -1302,11 +1282,11 @@
                 showToast('¡Aporte registrado! Recordá aclararlo en tu transferencia.');
             }
 
+            saveGifts();
             closeContributeModal();
             renderGifts();
         });
 
-        // Filtros
         filterButtons.forEach(btn => {
             btn.addEventListener('click', () => {
                 currentFilter = btn.dataset.filter;
@@ -1320,13 +1300,11 @@
             });
         });
 
-        // Búsqueda en tiempo real
         searchInput.addEventListener('input', (e) => {
             currentSearch = e.target.value;
             renderGifts();
         });
 
-        // Panel desplegable de datos bancarios
         document.getElementById('toggleBankBtn').addEventListener('click', () => {
             const box = document.getElementById('bankDetailsBox');
             const text = document.getElementById('toggleBankText');
@@ -1336,14 +1314,10 @@
             icon.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
         });
 
-        // Botones individuales para copiar cada dato bancario
         document.querySelectorAll('.copy-single-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                copyToClipboard(btn.dataset.copy, 'Dato copiado');
-            });
+            btn.addEventListener('click', () => copyToClipboard(btn.dataset.copy, 'Dato copiado'));
         });
 
-        // Botón para copiar todos los datos bancarios
         document.getElementById('copyAllBankBtn').addEventListener('click', () => {
             const allDetails = [
                 'Banco: Banco Nacional de Fomento (BNF)',
@@ -1355,9 +1329,8 @@
             copyToClipboard(allDetails, 'Todos los datos bancarios copiados');
         });
 
-        // Eventos de modales
-        document.getElementById('openAddModalBtn').addEventListener('click', openAddModal);
-        document.getElementById('emptyAddBtn').addEventListener('click', openAddModal);
+        openAddModalBtn.addEventListener('click', openAddModal);
+        emptyAddBtn.addEventListener('click', openAddModal);
         document.getElementById('closeModalBtn').addEventListener('click', closeGiftModal);
         document.getElementById('cancelFormBtn').addEventListener('click', closeGiftModal);
         document.getElementById('cancelDeleteBtn').addEventListener('click', closeDeleteModal);
@@ -1366,29 +1339,20 @@
         document.getElementById('closeReserveBtn').addEventListener('click', closeReserveModal);
         document.getElementById('cancelReserveBtn').addEventListener('click', closeReserveModal);
 
-        document.getElementById('confirmDeleteBtn').addEventListener('click', async () => {
+        document.getElementById('confirmDeleteBtn').addEventListener('click', () => {
             if (giftToDeleteId && isAdmin) {
-                const idToRemove = giftToDeleteId;
-                gifts = gifts.filter(g => g.id !== idToRemove);
+                gifts = gifts.filter(g => g.id !== giftToDeleteId);
+                saveGifts();
                 closeDeleteModal();
-                await deleteGiftFromCloud(idToRemove);
                 renderGifts();
                 showToast('Regalo eliminado de la lista');
             }
         });
 
-        giftModal.addEventListener('click', (e) => {
-            if (e.target === giftModal) closeGiftModal();
-        });
-        deleteModal.addEventListener('click', (e) => {
-            if (e.target === deleteModal) closeDeleteModal();
-        });
-        contributeModal.addEventListener('click', (e) => {
-            if (e.target === contributeModal) closeContributeModal();
-        });
-        reserveModal.addEventListener('click', (e) => {
-            if (e.target === reserveModal) closeReserveModal();
-        });
+        giftModal.addEventListener('click', (e) => { if (e.target === giftModal) closeGiftModal(); });
+        deleteModal.addEventListener('click', (e) => { if (e.target === deleteModal) closeDeleteModal(); });
+        contributeModal.addEventListener('click', (e) => { if (e.target === contributeModal) closeContributeModal(); });
+        reserveModal.addEventListener('click', (e) => { if (e.target === reserveModal) closeReserveModal(); });
         adminPinModal.addEventListener('click', (e) => {
             if (e.target === adminPinModal) {
                 adminPinModal.classList.add('hidden');
@@ -1398,8 +1362,8 @@
 
         // Inicialización
         window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
             updateAdminUI();
-            initCloudSync();
         });
     </script>
 </body>
