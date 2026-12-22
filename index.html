@@ -12,6 +12,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Firebase SDK (Compat) para conexión en tiempo real sin necesidad de npm -->
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
     <script>
         tailwind.config = {
             theme: {
@@ -534,13 +537,38 @@
 
     <script>
         // ============================================================
-        // CONFIGURACIÓN GENERAL
+        // CONFIGURACIÓN GENERAL Y FIREBASE
         // ============================================================
         const ADMIN_PIN = '0524';
         const STORAGE_KEY = 'boda_cesar_laura_gifts_v1';
         const UID_KEY = 'boda_cesar_laura_uid_v1';
         const GUEST_NAME_KEY = 'boda_cesar_laura_guest_v1';
         const FALLBACK_IMAGE = 'https://placehold.co/600x450/e8ece2/5e694f?text=C%C3%A9sar+%26+Laura';
+
+        // Configuración de tu proyecto Firebase: boda-cesar-laura
+        const firebaseConfig = {
+            apiKey: "AIzaSyDwapsXubcTJ9IiNE4zFndzVVDp4-Id0ZM",
+            authDomain: "boda-cesar-laura.firebaseapp.com",
+            projectId: "boda-cesar-laura",
+            storageBucket: "boda-cesar-laura.firebasestorage.app",
+            messagingSenderId: "652555117277",
+            appId: "1:652555117277:web:5e2a4b5fd168c03d957134"
+        };
+
+        let db = null;
+        let giftsCollection = null;
+        let isFirebaseReady = false;
+
+        try {
+            if (typeof firebase !== 'undefined') {
+                firebase.initializeApp(firebaseConfig);
+                db = firebase.firestore();
+                giftsCollection = db.collection('regalos');
+                isFirebaseReady = true;
+            }
+        } catch (err) {
+            console.warn('No se pudo inicializar Firebase, usando respaldo local:', err);
+        }
 
         let isAdmin = false;
         let currentFilter = 'all';
@@ -631,6 +659,45 @@
             } catch (e) {
                 console.warn('No se pudo guardar en localStorage:', e);
             }
+        }
+
+        async function saveGiftToCloud(gift) {
+            saveGifts();
+            if (!isFirebaseReady || !giftsCollection) return;
+            try {
+                await giftsCollection.doc(gift.id).set(gift, { merge: true });
+            } catch (err) {
+                console.error('Error al guardar en Firebase:', err);
+                showToast('Error al sincronizar con la nube', 'error');
+            }
+        }
+
+        async function deleteGiftFromCloud(id) {
+            saveGifts();
+            if (!isFirebaseReady || !giftsCollection) return;
+            try {
+                await giftsCollection.doc(id).delete();
+            } catch (err) {
+                console.error('Error al eliminar en Firebase:', err);
+                showToast('Error al eliminar en la nube', 'error');
+            }
+        }
+
+        function startRealtimeSync() {
+            if (!isFirebaseReady || !giftsCollection) return;
+            giftsCollection.onSnapshot((snapshot) => {
+                const cloudGifts = [];
+                snapshot.forEach((doc) => {
+                    cloudGifts.push({ id: doc.id, ...doc.data() });
+                });
+                // Ordenar por fecha de creación (más recientes primero)
+                cloudGifts.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                gifts = cloudGifts;
+                saveGifts();
+                renderGifts();
+            }, (err) => {
+                console.warn('Error en sincronización en tiempo real:', err);
+            });
         }
 
         let gifts = loadGifts();
@@ -1104,7 +1171,7 @@
             gift.reserved = false;
             gift.reservedBy = '';
             gift.reservedByUid = '';
-            saveGifts();
+            saveGiftToCloud(gift);
             renderGifts();
             showToast('Regalo disponible nuevamente');
         };
@@ -1217,22 +1284,25 @@
                         allowPartial, contributed, maxContributors,
                         reserved: allowPartial && price > 0 && contributed >= price ? true : gifts[index].reserved
                     };
+                    saveGiftToCloud(gifts[index]);
                     showToast('Regalo actualizado correctamente');
                 }
             } else {
-                gifts.unshift({
+                const newGift = {
                     id: String(Date.now()),
+                    createdAt: Date.now(),
                     name, currency, price, link, note, image,
                     allowPartial, contributed, maxContributors,
                     contributions: [],
                     reserved: allowPartial && price > 0 && contributed >= price,
                     reservedBy: '',
                     reservedByUid: ''
-                });
+                };
+                gifts.unshift(newGift);
+                saveGiftToCloud(newGift);
                 showToast('¡Regalo agregado a la lista!');
             }
 
-            saveGifts();
             closeGiftModal();
             renderGifts();
         });
@@ -1251,7 +1321,7 @@
             gift.reserved = true;
             gift.reservedBy = guestName;
             gift.reservedByUid = currentUserId;
-            saveGifts();
+            saveGiftToCloud(gift);
             closeReserveModal();
             renderGifts();
             showToast(`¡Reservado a nombre de ${guestName}!`);
@@ -1282,7 +1352,7 @@
                 showToast('¡Aporte registrado! Recordá aclararlo en tu transferencia.');
             }
 
-            saveGifts();
+            saveGiftToCloud(gift);
             closeContributeModal();
             renderGifts();
         });
@@ -1341,8 +1411,9 @@
 
         document.getElementById('confirmDeleteBtn').addEventListener('click', () => {
             if (giftToDeleteId && isAdmin) {
-                gifts = gifts.filter(g => g.id !== giftToDeleteId);
-                saveGifts();
+                const idToDelete = giftToDeleteId;
+                gifts = gifts.filter(g => g.id !== idToDelete);
+                deleteGiftFromCloud(idToDelete);
                 closeDeleteModal();
                 renderGifts();
                 showToast('Regalo eliminado de la lista');
@@ -1364,6 +1435,7 @@
         window.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
             updateAdminUI();
+            startRealtimeSync();
         });
     </script>
 </body>
